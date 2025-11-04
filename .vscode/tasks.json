@@ -1,16 +1,20 @@
 {
 	"version": "2.0.0",
 	"tasks": [
+
+		// Build all files with MSVC
 		{
 			"type": "cppbuild",
-			"label": "Build with MSVC",
+			"label": "Build all files with MSVC",
 			"command": "cl.exe",
 			"args": [
 				"/Zi",
 				"/std:c++latest",
 				"/EHsc",
 				"/Fe:",
-				"${workspaceFolder}\\build\\rooster.exe",
+				"${workspaceFolder}\\target\\build\\rooster.exe",
+				"/Fo:${workspaceFolder}\\target\\obj\\",
+				"/Fd:${workspaceFolder}\\target\\pdb\\",
 				"${workspaceFolder}\\src\\*.cpp"
 			],
 			"options": {
@@ -21,6 +25,49 @@
 			],
 			"group": "build",
 			"detail": "compiler: cl.exe"
+		},
+
+		// Build all files with MSVC and Run
+		{
+			"type": "shell",
+			"label": "Build all files with MSVC and Run",
+			"dependsOn": "Build all files with MSVC",
+			"command": "${workspaceFolder}\\target\\build\\rooster.exe",
+			"problemMatcher": []
+		},
+
+		// Build current file with MSVC
+		{
+			"type": "cppbuild",
+			"label": "Build current file with MSVC",
+			"command": "cl.exe",
+			"args": [
+				"/Zi",
+				"/std:c++latest",
+				"/EHsc",
+				"/Fe:",
+				"${workspaceFolder}\\target\\build\\${fileBasenameNoExtension}.exe",
+				"/Fo:${workspaceFolder}\\target\\obj\\${fileBasenameNoExtension}.obj",
+				"/Fd:${workspaceFolder}\\target\\pdb\\",
+				"${file}"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build",
+			"detail": "compiler: cl.exe"
+		},
+
+		// Build current file with MSVC and Run
+		{
+			"type": "shell",
+			"label": "Build current file with MSVC and Run",
+			"dependsOn": "Build current file with MSVC",
+			"command": "${workspaceFolder}\\target\\build\\${fileBasenameNoExtension}.exe",
+			"problemMatcher": []
 		}
 	]
 }
