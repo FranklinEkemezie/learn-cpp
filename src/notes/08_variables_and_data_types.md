@@ -12,19 +12,19 @@ A named piece of memory that you use to store specific types of data. Variables 
 
 - Variable braced initialisation:
 
->>>cpp
+>>>
 
     typename variable_name {intialiser_value};
 
 - Functional variable initialisation:
 
->>>cpp
+>>>
 
     typename variable_name (initaliser_value);
 
 - Assignment initialisation:
 
->>>cpp
+>>>
     typename variable_name = initialiser_value;
 
 
