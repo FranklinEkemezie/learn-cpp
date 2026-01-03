@@ -68,6 +68,70 @@
 			"dependsOn": "Build current file with MSVC",
 			"command": "${workspaceFolder}\\target\\build\\${fileBasenameNoExtension}.exe",
 			"problemMatcher": []
+		},
+
+
+
+		// G++
+		// Build all files with G++
+		{
+			"type": "cppbuild",
+			"label": "Build all files with G++",
+			"command": "C:\\mingw64\\bin\\g++.exe",
+			"args": [
+				"-g",
+				"-std=c++20",
+				"${file}",
+				"-o",
+				"${workspaceFolder}\\target\\build\\rooster.exe",
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build",
+			"detail": "compiler: cl.exe"
+		},
+
+		// Build all files with G++ and Run
+		{
+			"type": "shell",
+			"label": "Build all files with MSVC and Run",
+			"dependsOn": "Build all files with MSVC",
+			"command": "${workspaceFolder}\\target\\build\\rooster.exe",
+			"problemMatcher": []
+		},
+
+		// Build current file with G++
+		{
+			"type": "cppbuild",
+			"label": "Build current file with G++",
+			"command": "C:\\mingw64\\bin\\g++.exe",
+			"args": [
+				"-g",
+				"${file}",
+				"-o",
+				"${workspaceFolder}\\target\\build\\${fileBasenameNoExtension}.exe"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build",
+			"detail": "compiler: C:\\mingw64\\bin\\g++.exe"
+		},
+
+		// Run current file
+		{
+			"type": "shell",
+			"label": "Run current file",
+			"dependsOn": "Build current file with G++",
+			"command": "${workspaceFolder}\\target\\build\\${fileBasenameNoExtension}.exe",
+			"problemMatcher": []
 		}
 	]
 }
